@@ -92,14 +92,15 @@ const Calendar = () => {
     const sequence = ++requestSequence.current;
     setLoading(true);
     try {
-      const res = await appointmentService.getCalendarAppointments({
+      const query = {
         ...visibleDates,
         search,
         provider: selectedProvider === "All" ? "" : selectedProvider,
         status: selectedStatus === "All" ? "" : selectedStatus,
-        type: selectedType === "All" ? "" : selectedType,
-        patientId: selectedPatient?.id || ""
-      });
+        type: selectedType === "All" ? "" : selectedType
+      };
+      if (selectedPatient?.id) query.patientId = selectedPatient.id;
+      const res = await appointmentService.getCalendarAppointments(query);
       if (sequence === requestSequence.current) setAppointments(res.data || []);
     } catch (err) {
       console.error("Failed to load appointments:", err);

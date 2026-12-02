@@ -207,7 +207,10 @@ const AppointmentModal = ({
                   <FaUser style={{ marginRight: "8px", color: "#64748B" }} />
                   {formData.patientName} ({formData.patientId})
                 </div>
-              ) : <PatientSelector value={selectedPatient} onChange={handlePatientChange} label="Search patient" />}
+              ) : <>
+                <PatientSelector value={selectedPatient} onChange={handlePatientChange} label="Search patient" />
+                {errors.patientName && <span className="ehr-form-error" role="alert">{errors.patientName}</span>}
+              </>}
             </div>
 
             {/* Provider Select */}
