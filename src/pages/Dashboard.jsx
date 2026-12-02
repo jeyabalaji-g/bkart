@@ -62,7 +62,7 @@ const Dashboard = () => {
       </div>
       <nav className="dash-actions" aria-label="Quick actions">
         <Link className="dash-action primary" to="/calendar"><FaCalendarPlus aria-hidden="true" /> New appointment</Link>
-        <Link className="dash-action" to="/patient/add"><FaUserPlus aria-hidden="true" /> Add patient</Link>
+        <Link className="dash-action" to="/patients/new"><FaUserPlus aria-hidden="true" /> Add patient</Link>
         <Link className="dash-action" to="/billing"><FaFileInvoiceDollar aria-hidden="true" /> Create invoice</Link>
       </nav>
 
@@ -89,7 +89,7 @@ const Dashboard = () => {
         </div>
 
         <div className="dash-grid">
-          <Panel title="Recent patients" action={<Link to="/patient">View patients →</Link>}>
+          <Panel title="Recent patients" action={<Link to="/patients">View patients →</Link>}>
             {summary.recentPatients.length ? <div className="dash-table-wrap"><table className="dash-table"><thead><tr><th scope="col">Patient</th><th scope="col">Record ID</th><th scope="col">Added</th></tr></thead><tbody>{summary.recentPatients.map((patient) => <tr key={patient.id}><td><PatientLink id={patient.id}>{patient.name}</PatientLink></td><td>BK-{String(patient.id).padStart(4, "0")}</td><td>{shortDate(patient.createdAt)}</td></tr>)}</tbody></table></div> : <EmptyMessage>No patients have been added recently.</EmptyMessage>}
           </Panel>
           <Panel title="Upcoming appointments" action={<Link to="/calendar">View calendar →</Link>}>

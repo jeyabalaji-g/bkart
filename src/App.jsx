@@ -7,7 +7,6 @@ import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Home from "./pages/Home";
-import Patient from "./pages/Patient";
 import AddPatient from "./pages/AddPatient";
 import PatientDetail from "./pages/PatientDetail";
 import Dashboard from "./pages/Dashboard";
@@ -17,6 +16,11 @@ import Billing from "./pages/Billing";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import Employee from "./pages/Employee";
+import PatientsLegacy from "./pages/PatientsLegacy";
+import PatientsPage from "./pages/Patients";
+import PatientFormPage from "./pages/Patients/PatientFormPage";
+import PatientProfilePage from "./pages/Patients/PatientProfilePage";
+import Providers from "./pages/Providers/Providers";
 
 import "./styles/ehr-theme.css";
 import "./styles/navigation.css";
@@ -41,7 +45,13 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/dashboard-legacy" element={<DashboardLegacy />} />
             <Route path="/calendar" element={<Calendar />} />
-            <Route path="/patient" element={<Patient />} />
+            <Route path="/patients" element={<PatientsPage />} />
+            <Route path="/patients/new" element={<PatientFormPage />} />
+            <Route path="/patients/:id/edit" element={<PatientFormPage />} />
+            <Route path="/patients/:id" element={<PatientProfilePage />} />
+            <Route path="/patients-legacy" element={<PatientsLegacy />} />
+            <Route path="/providers" element={<Providers />} />
+            <Route path="/patient" element={<Navigate to="/patients" replace />} />
             <Route path="/patient/add" element={<AddPatient />} />
             <Route path="/patient/add/:id" element={<AddPatient />} />
             <Route path="/patient/details/:id" element={<PatientDetail />} />

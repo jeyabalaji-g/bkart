@@ -27,8 +27,12 @@ const TopNav = () => {
     const path = location.pathname;
     if (path.startsWith("/dashboard")) return "Executive Dashboard";
     if (path.startsWith("/calendar")) return "Calendar & Scheduling";
-    if (path.startsWith("/patient/add")) return "Patients / Add Patient";
+    if (path.startsWith("/patients/new")) return "Patients / Add Patient";
+    if (path.startsWith("/patients/")) return "Patients / Patient Record";
+    if (path.startsWith("/providers")) return "Provider Management";
+    if (path.startsWith("/patient/add")) return "Patients Legacy / Add Patient";
     if (path.startsWith("/patient/details")) return "Patients / Patient Details";
+    if (path.startsWith("/patients")) return "Patient Management";
     if (path.startsWith("/patient")) return "Patient Management";
     if (path.startsWith("/billing")) return "Billing & Payment Center";
     if (path.startsWith("/reports")) return "Clinical & Financial Reports";

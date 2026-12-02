@@ -1,14 +1,7 @@
 import { useState, useEffect } from "react";
 import { FaTimes, FaExclamationTriangle, FaCalendarAlt, FaUserMd, FaUser } from "react-icons/fa";
-import { PatientData } from "../../components/data/patientData";
-
-const PROVIDERS = [
-  { name: "Dr. Fictional Provider 01", department: "Cardiology" },
-  { name: "Dr. Fictional Provider 02", department: "Neurology" },
-  { name: "Dr. Fictional Provider 03", department: "Pediatrics" },
-  { name: "Dr. Fictional Provider 04", department: "Orthopedics" },
-  { name: "Dr. Fictional Provider 05", department: "General Medicine" }
-];
+import PatientSelector from "../../components/patients/PatientSelector";
+import { formatCalendarDate } from "./calendarDate";
 
 const APPOINTMENT_TYPES = [
   "Consultation",
@@ -36,16 +29,19 @@ const AppointmentModal = ({
   onSave,
   initialData = null,
   initialDate = null,
-  mode = "create" // 'create' | 'edit' | 'view'
+  mode = "create", // 'create' | 'edit' | 'view'
+  providers = [],
+  providersLoading = false
 }) => {
   const [formData, setFormData] = useState({
     patientId: "",
     patientName: "",
     patientPhone: "",
     patientEmail: "",
-    providerName: PROVIDERS[0].name,
-    department: PROVIDERS[0].department,
-    date: new Date().toISOString().split("T")[0],
+    providerId: null,
+    providerName: "",
+    department: "General Medicine",
+    date: formatCalendarDate(new Date()),
     startTime: "09:00",
     endTime: "09:30",
     type: "Consultation",
@@ -57,6 +53,7 @@ const AppointmentModal = ({
   const [errors, setErrors] = useState({});
   const [conflictError, setConflictError] = useState("");
   const [currentMode, setCurrentMode] = useState(mode);
+  const [selectedPatient, setSelectedPatient] = useState(null);
 
   useEffect(() => {
     setCurrentMode(mode);
@@ -64,14 +61,17 @@ const AppointmentModal = ({
     setErrors({});
 
     if (initialData) {
+      const patientId = String(initialData.patientId || initialData.patient_id || "").replace(/^PAT-/, "");
+      setSelectedPatient(patientId ? { id: patientId, firstName: initialData.patientName || `Patient ${patientId}`, lastName: "", phone: initialData.patientPhone || "" } : null);
       setFormData({
-        patientId: initialData.patientId || "",
+        patientId,
         patientName: initialData.patientName || "",
         patientPhone: initialData.patientPhone || "",
         patientEmail: initialData.patientEmail || "",
-        providerName: initialData.providerName || PROVIDERS[0].name,
-        department: initialData.department || PROVIDERS[0].department,
-        date: initialData.date || new Date().toISOString().split("T")[0],
+        providerId: initialData.providerId ?? null,
+        providerName: initialData.providerName || providers[0]?.name || "",
+        department: initialData.department || providers[0]?.department || "General Medicine",
+        date: initialData.date || formatCalendarDate(new Date()),
         startTime: initialData.startTime || "09:00",
         endTime: initialData.endTime || "09:30",
         type: initialData.type || "Consultation",
@@ -80,15 +80,16 @@ const AppointmentModal = ({
         notes: initialData.notes || ""
       });
     } else {
-      const defaultPatient = PatientData[0] || { id: "PAT-101", name: "Fictional Person 01", phone: "+0-000-000-0001" };
+      setSelectedPatient(null);
       setFormData({
-        patientId: `PAT-${defaultPatient.id}`,
-        patientName: defaultPatient.name,
-        patientPhone: defaultPatient.phone || "+0-000-000-0001",
-        patientEmail: "fictional@example.invalid",
-        providerName: PROVIDERS[0].name,
-        department: PROVIDERS[0].department,
-        date: initialDate || new Date().toISOString().split("T")[0],
+        patientId: "",
+        patientName: "",
+        patientPhone: "",
+        patientEmail: "",
+        providerId: providers[0]?.id ?? null,
+        providerName: providers[0]?.name || "",
+        department: providers[0]?.department || "General Medicine",
+        date: initialDate || formatCalendarDate(new Date()),
         startTime: "09:00",
         endTime: "09:30",
         type: "Consultation",
@@ -97,31 +98,29 @@ const AppointmentModal = ({
         notes: ""
       });
     }
-  }, [initialData, initialDate, mode, isOpen]);
+  }, [initialData, initialDate, mode, isOpen, providers]);
 
   if (!isOpen) return null;
 
-  const handlePatientChange = (e) => {
-    const selectedId = e.target.value;
-    const patient = PatientData.find((p) => String(p.id) === selectedId.replace("PAT-", ""));
-    if (patient) {
-      setFormData((prev) => ({
+  const handlePatientChange = (patient) => {
+    setSelectedPatient(patient);
+    setFormData((prev) => ({
         ...prev,
-        patientId: `PAT-${patient.id}`,
-        patientName: patient.name,
-        patientPhone: patient.phone || "",
-        patientEmail: `${patient.name.toLowerCase().replace(/\s+/g, "")}@example.invalid`
+        patientId: patient?.id || "",
+        patientName: patient ? `${patient.firstName} ${patient.lastName}`.trim() : "",
+        patientPhone: patient?.phone || "",
+        patientEmail: patient?.email || ""
       }));
-    }
   };
 
   const handleProviderChange = (e) => {
-    const providerName = e.target.value;
-    const provider = PROVIDERS.find((p) => p.name === providerName);
+    const provider = providers.find((item) => String(item.id ?? `name:${item.name}`) === e.target.value);
+    if (!provider) return;
     setFormData((prev) => ({
       ...prev,
-      providerName,
-      department: provider ? provider.department : "General"
+      providerId: provider.id ?? null,
+      providerName: provider.name,
+      department: provider.department || "General Medicine"
     }));
   };
 
@@ -136,7 +135,7 @@ const AppointmentModal = ({
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.patientName) newErrors.patientName = "Patient is required";
+    if (!formData.patientId) newErrors.patientName = "Select a patient from the search results";
     if (!formData.providerName) newErrors.providerName = "Provider is required";
     if (!formData.date) newErrors.date = "Appointment date is required";
     if (!formData.startTime) newErrors.startTime = "Start time is required";
@@ -158,8 +157,12 @@ const AppointmentModal = ({
       await onSave(formData, initialData?.id);
       onClose();
     } catch (err) {
-      const msg = err.response?.data?.message || err.message || "Failed to schedule appointment";
-      setConflictError(msg);
+      const response = err.response?.data;
+      const details = Array.isArray(response?.errors) ? response.errors.join(" ") : "";
+      const message = !err.response
+        ? "BKart API is unreachable. Check that the backend is running."
+        : [response?.message, details].filter(Boolean).join(": ") || err.message || "Unable to save appointment.";
+      setConflictError(message);
     }
   };
 
@@ -188,7 +191,7 @@ const AppointmentModal = ({
             <div className="appt-modal-conflict-banner">
               <FaExclamationTriangle style={{ fontSize: "16px", flexShrink: 0 }} />
               <div>
-                <strong>Scheduling Conflict Alert:</strong> {conflictError}
+                <strong>Unable to save appointment:</strong> {conflictError}
               </div>
             </div>
           )}
@@ -204,20 +207,7 @@ const AppointmentModal = ({
                   <FaUser style={{ marginRight: "8px", color: "#64748B" }} />
                   {formData.patientName} ({formData.patientId})
                 </div>
-              ) : (
-                <select
-                  name="patientSelect"
-                  value={formData.patientId}
-                  onChange={handlePatientChange}
-                  className="ehr-form-control"
-                >
-                  {PatientData.map((p) => (
-                    <option key={p.id} value={`PAT-${p.id}`}>
-                      {p.name} (PAT-{p.id}) - {p.gender}, {p.age} yrs
-                    </option>
-                  ))}
-                </select>
-              )}
+              ) : <PatientSelector value={selectedPatient} onChange={handlePatientChange} label="Search patient" />}
             </div>
 
             {/* Provider Select */}
@@ -233,12 +223,14 @@ const AppointmentModal = ({
               ) : (
                 <select
                   name="providerName"
-                  value={formData.providerName}
+                  value={String(formData.providerId ?? `name:${formData.providerName}`)}
                   onChange={handleProviderChange}
+                  disabled={providersLoading || providers.length === 0}
                   className="ehr-form-control"
                 >
-                  {PROVIDERS.map((pr) => (
-                    <option key={pr.name} value={pr.name}>
+                  {providers.length === 0 && <option value="">No providers available</option>}
+                  {providers.map((pr) => (
+                    <option key={pr.id ?? pr.name} value={String(pr.id ?? `name:${pr.name}`)}>
                       {pr.name} ({pr.department})
                     </option>
                   ))}

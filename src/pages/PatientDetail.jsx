@@ -36,7 +36,7 @@ console.log(patientData);
   return (
   <div className="breadcrumb">
    <div className="navigate-patient">
-    <Link to="/patient" className="breadcrumb-link">
+    <Link to="/patients-legacy" className="breadcrumb-link">
         Patient
     </Link>
 

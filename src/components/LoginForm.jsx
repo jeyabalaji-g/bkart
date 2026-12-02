@@ -42,7 +42,7 @@ localStorage.setItem(
     "username",
     response.user.name
 );
-            navigate("/patient");
+            navigate("/dashboard");
 
         } catch (err) {
 

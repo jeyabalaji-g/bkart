@@ -8,16 +8,8 @@ export const appointmentService = {
       await simulateDelay();
       return mockAppointmentAdapter.getAppointments(params);
     }
-    try {
-      const response = await axiosClient.get("/appointments", { params });
-      return response.data;
-    } catch (error) {
-      if (!error.response) {
-        console.warn("Backend offline, falling back to mock appointments", error);
-        return mockAppointmentAdapter.getAppointments(params);
-      }
-      throw error;
-    }
+    const response = await axiosClient.get("/appointments", { params });
+    return response.data;
   },
 
   getCalendarAppointments: async (params = {}) => {
@@ -25,15 +17,8 @@ export const appointmentService = {
       await simulateDelay();
       return mockAppointmentAdapter.getCalendarAppointments(params);
     }
-    try {
-      const response = await axiosClient.get("/appointments/calendar", { params });
-      return response.data;
-    } catch (error) {
-      if (!error.response) {
-        return mockAppointmentAdapter.getCalendarAppointments(params);
-      }
-      throw error;
-    }
+    const response = await axiosClient.get("/appointments/calendar", { params });
+    return response.data;
   },
 
   getAppointmentById: async (id) => {
@@ -41,15 +26,8 @@ export const appointmentService = {
       await simulateDelay();
       return mockAppointmentAdapter.getAppointmentById(id);
     }
-    try {
-      const response = await axiosClient.get(`/appointments/${id}`);
-      return response.data;
-    } catch (error) {
-      if (!error.response) {
-        return mockAppointmentAdapter.getAppointmentById(id);
-      }
-      throw error;
-    }
+    const response = await axiosClient.get(`/appointments/${id}`);
+    return response.data;
   },
 
   createAppointment: async (appointmentData) => {
@@ -57,15 +35,8 @@ export const appointmentService = {
       await simulateDelay();
       return mockAppointmentAdapter.createAppointment(appointmentData);
     }
-    try {
-      const response = await axiosClient.post("/appointments", appointmentData);
-      return response.data;
-    } catch (error) {
-      if (!error.response) {
-        return mockAppointmentAdapter.createAppointment(appointmentData);
-      }
-      throw error;
-    }
+    const response = await axiosClient.post("/appointments", appointmentData);
+    return response.data;
   },
 
   updateAppointment: async (id, updatedData) => {
@@ -73,15 +44,8 @@ export const appointmentService = {
       await simulateDelay();
       return mockAppointmentAdapter.updateAppointment(id, updatedData);
     }
-    try {
-      const response = await axiosClient.put(`/appointments/${id}`, updatedData);
-      return response.data;
-    } catch (error) {
-      if (!error.response) {
-        return mockAppointmentAdapter.updateAppointment(id, updatedData);
-      }
-      throw error;
-    }
+    const response = await axiosClient.put(`/appointments/${id}`, updatedData);
+    return response.data;
   },
 
   patchAppointmentStatus: async (id, status) => {
@@ -89,15 +53,8 @@ export const appointmentService = {
       await simulateDelay();
       return mockAppointmentAdapter.patchAppointmentStatus(id, status);
     }
-    try {
-      const response = await axiosClient.patch(`/appointments/${id}/status`, { status });
-      return response.data;
-    } catch (error) {
-      if (!error.response) {
-        return mockAppointmentAdapter.patchAppointmentStatus(id, status);
-      }
-      throw error;
-    }
+    const response = await axiosClient.patch(`/appointments/${id}/status`, { status });
+    return response.data;
   },
 
   deleteAppointment: async (id) => {
@@ -105,15 +62,17 @@ export const appointmentService = {
       await simulateDelay();
       return mockAppointmentAdapter.deleteAppointment(id);
     }
-    try {
-      const response = await axiosClient.delete(`/appointments/${id}`);
-      return response.data;
-    } catch (error) {
-      if (!error.response) {
-        return mockAppointmentAdapter.deleteAppointment(id);
-      }
-      throw error;
+    const response = await axiosClient.delete(`/appointments/${id}`);
+    return response.data;
+  },
+
+  getProviders: async () => {
+    if (USE_MOCK) {
+      await simulateDelay();
+      return mockAppointmentAdapter.getProviders();
     }
+    const response = await axiosClient.get("/providers", { params: { status: "Active", limit: 100 } });
+    return { ...response.data, data: response.data.data?.items || [] };
   }
 };
 
@@ -125,7 +84,8 @@ export const {
   createAppointment,
   updateAppointment,
   patchAppointmentStatus,
-  deleteAppointment
+  deleteAppointment,
+  getProviders
 } = appointmentService;
 
 export default appointmentService;

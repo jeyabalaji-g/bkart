@@ -1,4 +1,5 @@
 import { FaClock, FaUserMd, FaPlus, FaCheckCircle, FaBan } from "react-icons/fa";
+import { formatCalendarDate } from "./calendarDate";
 
 const DayView = ({
   currentDate,
@@ -7,7 +8,7 @@ const DayView = ({
   onCreateForDate,
   onQuickStatusChange
 }) => {
-  const dateStr = currentDate.toISOString().split("T")[0];
+  const dateStr = formatCalendarDate(currentDate);
   const dayAppointments = appointments.filter((a) => a.date === dateStr);
 
   const hours = [

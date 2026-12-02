@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import {
   FaChevronLeft,
   FaChevronRight,
@@ -13,16 +13,9 @@ import WeekView from "./WeekView";
 import DayView from "./DayView";
 import ListView from "./ListView";
 import AppointmentModal from "./AppointmentModal";
+import PatientSelector from "../../components/patients/PatientSelector";
+import { formatCalendarDate } from "./calendarDate";
 import "./Calendar.css";
-
-const PROVIDERS = [
-  "All",
-  "Dr. Morgan Example",
-  "Dr. Jordan Sample",
-  "Dr. Casey Demo",
-  "Dr. Riley Fiction",
-  "Dr. Avery Placeholder"
-];
 
 const STATUSES = [
   "All",
@@ -46,17 +39,28 @@ const TYPES = [
   "Telehealth"
 ];
 
+const getErrorMessage = (error, fallback) => {
+  if (!error.response) return "BKart API is unreachable. Check that the backend is running.";
+  const payload = error.response?.data;
+  const details = Array.isArray(payload?.errors) ? payload.errors.join(" ") : "";
+  return [payload?.message, details].filter(Boolean).join(": ") || error.message || fallback;
+};
+
 const Calendar = () => {
   const [view, setView] = useState("month"); // 'month' | 'week' | 'day' | 'list'
-  const [currentDate, setCurrentDate] = useState(new Date(2026, 10, 12)); // Nov 12, 2026
+  const [currentDate, setCurrentDate] = useState(() => new Date());
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [providers, setProviders] = useState([]);
+  const [providersLoading, setProvidersLoading] = useState(true);
+  const requestSequence = useRef(0);
 
   // Filters
   const [search, setSearch] = useState("");
   const [selectedProvider, setSelectedProvider] = useState("All");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [selectedType, setSelectedType] = useState("All");
+  const [selectedPatient, setSelectedPatient] = useState(null);
 
   // Modal State
   const [modalOpen, setModalOpen] = useState(false);
@@ -65,33 +69,73 @@ const Calendar = () => {
   const [modalDate, setModalDate] = useState(null);
 
   // Load appointments
+  const visibleDates = useMemo(() => {
+    const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+    if (view === "day") return { startDate: formatCalendarDate(date), endDate: formatCalendarDate(date) };
+    if (view === "week") {
+      const start = new Date(date);
+      start.setDate(start.getDate() - start.getDay());
+      const end = new Date(start);
+      end.setDate(end.getDate() + 6);
+      return { startDate: formatCalendarDate(start), endDate: formatCalendarDate(end) };
+    }
+    const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
+    const start = new Date(monthStart);
+    start.setDate(start.getDate() - start.getDay());
+    const monthEnd = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+    const end = new Date(monthEnd);
+    end.setDate(end.getDate() + (6 - end.getDay()));
+    return { startDate: formatCalendarDate(start), endDate: formatCalendarDate(end) };
+  }, [currentDate, view]);
+
   const loadAppointments = useCallback(async () => {
+    const sequence = ++requestSequence.current;
     setLoading(true);
     try {
-      const res = await appointmentService.getAppointments({
+      const res = await appointmentService.getCalendarAppointments({
+        ...visibleDates,
         search,
-        provider: selectedProvider,
-        status: selectedStatus,
-        type: selectedType,
-        limit: 100
+        provider: selectedProvider === "All" ? "" : selectedProvider,
+        status: selectedStatus === "All" ? "" : selectedStatus,
+        type: selectedType === "All" ? "" : selectedType,
+        patientId: selectedPatient?.id || ""
       });
-      setAppointments(res.data?.appointments || []);
+      if (sequence === requestSequence.current) setAppointments(res.data || []);
     } catch (err) {
       console.error("Failed to load appointments:", err);
-      toast.error("Failed to load appointment schedule");
+      if (sequence === requestSequence.current) toast.error(getErrorMessage(err, "Unable to load appointments. Check that the BKart API is reachable."));
     } finally {
-      setLoading(false);
+      if (sequence === requestSequence.current) setLoading(false);
     }
-  }, [search, selectedProvider, selectedStatus, selectedType]);
+  }, [visibleDates, search, selectedProvider, selectedStatus, selectedType, selectedPatient]);
+
+  const loadProviders = useCallback(async () => {
+    setProvidersLoading(true);
+    try {
+      const result = await appointmentService.getProviders();
+      setProviders(result.data || []);
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Unable to load providers from the BKart API."));
+    } finally {
+      setProvidersLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     loadAppointments();
   }, [loadAppointments]);
 
+  useEffect(() => {
+    loadProviders();
+  }, [loadProviders]);
+
   // Navigation handlers
   const handlePrev = () => {
     const nextDate = new Date(currentDate);
-    if (view === "month") nextDate.setMonth(nextDate.getMonth() - 1);
+    if (view === "month") {
+      nextDate.setDate(1);
+      nextDate.setMonth(nextDate.getMonth() - 1);
+    }
     else if (view === "week") nextDate.setDate(nextDate.getDate() - 7);
     else if (view === "day") nextDate.setDate(nextDate.getDate() - 1);
     setCurrentDate(nextDate);
@@ -99,20 +143,23 @@ const Calendar = () => {
 
   const handleNext = () => {
     const nextDate = new Date(currentDate);
-    if (view === "month") nextDate.setMonth(nextDate.getMonth() + 1);
+    if (view === "month") {
+      nextDate.setDate(1);
+      nextDate.setMonth(nextDate.getMonth() + 1);
+    }
     else if (view === "week") nextDate.setDate(nextDate.getDate() + 7);
     else if (view === "day") nextDate.setDate(nextDate.getDate() + 1);
     setCurrentDate(nextDate);
   };
 
   const handleToday = () => {
-    setCurrentDate(new Date(2026, 10, 12));
+    setCurrentDate(new Date());
   };
 
   // Appointment Actions
   const handleOpenCreate = (dateStr = null) => {
     setSelectedAppointment(null);
-    setModalDate(dateStr || currentDate.toISOString().split("T")[0]);
+    setModalDate(dateStr || formatCalendarDate(currentDate));
     setModalMode("create");
     setModalOpen(true);
   };
@@ -137,7 +184,7 @@ const Calendar = () => {
       const res = await appointmentService.createAppointment(formData);
       toast.success(res.message || "Appointment scheduled successfully");
     }
-    loadAppointments();
+    await loadAppointments();
   };
 
   const handleQuickStatusChange = async (id, status) => {
@@ -146,7 +193,7 @@ const Calendar = () => {
       toast.success(`Appointment status updated to ${status}`);
       loadAppointments();
     } catch (err) {
-      toast.error("Failed to update status");
+      toast.error(getErrorMessage(err, "Unable to update appointment status."));
     }
   };
 
@@ -157,7 +204,7 @@ const Calendar = () => {
         toast.success("Appointment removed");
         loadAppointments();
       } catch (err) {
-        toast.error("Failed to delete appointment");
+        toast.error(getErrorMessage(err, "Unable to delete appointment."));
       }
     }
   };
@@ -177,7 +224,7 @@ const Calendar = () => {
     if (view === "day") {
       return currentDate.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
     }
-    return "All Scheduled Appointments";
+    return `Appointments in ${currentDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`;
   };
 
   return (
@@ -218,15 +265,18 @@ const Calendar = () => {
 
         {/* Filter Dropdowns */}
         <div className="ehr-filter-group">
+          <PatientSelector value={selectedPatient} onChange={setSelectedPatient} label="Filter by patient" />
           {/* Provider */}
           <select
             value={selectedProvider}
             onChange={(e) => setSelectedProvider(e.target.value)}
             className="ehr-select"
+            disabled={providersLoading}
           >
-            {PROVIDERS.map((pr) => (
-              <option key={pr} value={pr}>
-                {pr === "All" ? "All Providers" : pr}
+            <option value="All">All Providers</option>
+            {providers.map((pr) => (
+              <option key={pr.id ?? pr.name} value={pr.name}>
+                {pr.name}
               </option>
             ))}
           </select>
@@ -384,6 +434,8 @@ const Calendar = () => {
         initialData={selectedAppointment}
         initialDate={modalDate}
         mode={modalMode}
+        providers={providers}
+        providersLoading={providersLoading}
       />
     </div>
   );

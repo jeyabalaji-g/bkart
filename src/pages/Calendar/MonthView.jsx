@@ -1,4 +1,5 @@
 import { FaPlus } from "react-icons/fa";
+import { formatCalendarDate } from "./calendarDate";
 
 const MonthView = ({
   currentDate,
@@ -16,7 +17,7 @@ const MonthView = ({
 
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = formatCalendarDate(new Date());
 
   // Build grid cells
   const cells = [];
@@ -25,7 +26,7 @@ const MonthView = ({
   for (let i = firstDayIndex - 1; i >= 0; i--) {
     const day = daysInPrevMonth - i;
     const prevDate = new Date(year, month - 1, day);
-    const dateStr = prevDate.toISOString().split("T")[0];
+    const dateStr = formatCalendarDate(prevDate);
     cells.push({
       dateStr,
       dayNumber: day,
@@ -37,7 +38,7 @@ const MonthView = ({
   // Current month days
   for (let d = 1; d <= daysInMonth; d++) {
     const currDate = new Date(year, month, d);
-    const dateStr = currDate.toISOString().split("T")[0];
+    const dateStr = formatCalendarDate(currDate);
     cells.push({
       dateStr,
       dayNumber: d,
@@ -51,7 +52,7 @@ const MonthView = ({
   if (remaining < 7) {
     for (let d = 1; d <= remaining; d++) {
       const nextDate = new Date(year, month + 1, d);
-      const dateStr = nextDate.toISOString().split("T")[0];
+      const dateStr = formatCalendarDate(nextDate);
       cells.push({
         dateStr,
         dayNumber: d,

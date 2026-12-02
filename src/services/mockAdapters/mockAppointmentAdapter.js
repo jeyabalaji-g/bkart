@@ -3,6 +3,14 @@ import {
   setStoredAppointments
 } from "./storage";
 
+const MOCK_PROVIDERS = [
+  { id: 201, name: "Dr. Fictional Provider 01", department: "Cardiology" },
+  { id: 202, name: "Dr. Fictional Provider 02", department: "Neurology" },
+  { id: 203, name: "Dr. Fictional Provider 03", department: "Pediatrics" },
+  { id: 204, name: "Dr. Fictional Provider 04", department: "Orthopedics" },
+  { id: 205, name: "Dr. Fictional Provider 05", department: "General Medicine" }
+];
+
 // Utility to convert "HH:MM" to minutes for overlap calculation
 const timeToMinutes = (timeStr) => {
   if (!timeStr) return 0;
@@ -87,7 +95,7 @@ export const mockAppointmentAdapter = {
     };
   },
 
-  getCalendarAppointments: async ({ startDate, endDate, provider, status } = {}) => {
+  getCalendarAppointments: async ({ startDate, endDate, provider, status, type, search, patientId } = {}) => {
     const appointments = getStoredAppointments();
     let filtered = [...appointments];
 
@@ -103,11 +111,26 @@ export const mockAppointmentAdapter = {
       filtered = filtered.filter((a) => a.status === status);
     }
 
+    if (type && type !== "All") {
+      filtered = filtered.filter((a) => a.type === type);
+    }
+
+    if (patientId) filtered = filtered.filter((a) => String(a.patientId || "").replace(/^PAT-/, "") === String(patientId));
+
+    if (search) {
+      const query = search.toLowerCase().trim();
+      filtered = filtered.filter((a) =>
+        [a.patientName, a.id, a.reason, a.providerName].some((value) => String(value || "").toLowerCase().includes(query))
+      );
+    }
+
     return {
       success: true,
       data: filtered
     };
   },
+
+  getProviders: async () => ({ success: true, data: MOCK_PROVIDERS }),
 
   getAppointmentById: async (id) => {
     const appointments = getStoredAppointments();

@@ -135,7 +135,7 @@ if(id)
 
         handleReset();
     
-        navigate("/patient");
+        navigate("/patients-legacy");
 
     } catch (error) {
 
@@ -153,7 +153,7 @@ if(id)
 
         handleReset();
     
-        navigate("/patient");
+        navigate("/patients-legacy");
 
     } catch (error) {
  toast.error("Failed to update patient!");
@@ -166,7 +166,7 @@ if(id)
 // -------------------Cancel ---------------
 const handleCancel = () =>
 {
-    navigate("/patient");
+    navigate("/patients-legacy");
 }
 
 

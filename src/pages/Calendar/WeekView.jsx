@@ -1,4 +1,5 @@
 import { FaPlus } from "react-icons/fa";
+import { formatCalendarDate } from "./calendarDate";
 
 const WeekView = ({
   currentDate,
@@ -23,7 +24,7 @@ const WeekView = ({
     "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"
   ];
 
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = formatCalendarDate(new Date());
 
   const getStatusClass = (status) => {
     switch (status?.toLowerCase()) {
@@ -45,7 +46,7 @@ const WeekView = ({
           <tr>
             <th className="calendar-week-time-col">Time</th>
             {weekDays.map((day, idx) => {
-              const dateStr = day.toISOString().split("T")[0];
+              const dateStr = formatCalendarDate(day);
               const isToday = dateStr === todayStr;
               return (
                 <th
@@ -69,7 +70,7 @@ const WeekView = ({
             <tr key={hour}>
               <td className="calendar-week-time-col">{hour}</td>
               {weekDays.map((day, dayIdx) => {
-                const dateStr = day.toISOString().split("T")[0];
+                const dateStr = formatCalendarDate(day);
                 // Match appointments on this date with hour prefix e.g. "09" in "09:00" or "09:30"
                 const hourPrefix = hour.split(":")[0];
                 const matchingAppts = appointments.filter(

@@ -5,7 +5,8 @@ import {
   FaFileInvoiceDollar,
   FaChartBar,
   FaCog,
-  FaClinicMedical
+  FaClinicMedical,
+  FaUserMd
 } from "react-icons/fa";
 import { MdDashboard } from "react-icons/md";
 
@@ -23,9 +24,10 @@ const SideNav = () => {
     },
     {
       name: "Patients",
-      path: "/patient",
+      path: "/patients",
       icon: <FaUserInjured />
     },
+    { name: "Providers", path: "/providers", icon: <FaUserMd /> },
     {
       name: "Billing",
       path: "/billing",

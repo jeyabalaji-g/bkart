@@ -98,3 +98,15 @@ All patient, provider, contact, billing, and activity examples included in the m
 The protected `/dashboard` page provides practice KPIs, today's schedule, revenue and billing charts, appointment status, recent patients, upcoming appointments, alerts, and recent activity. Use the provider and date range filters to refine the view. Quick actions open the existing calendar, patient registration, and billing pages. `/dashboard-legacy` keeps the previous dashboard available for reference and is intentionally omitted from navigation.
 
 The page requests `GET /api/dashboard/summary` from the Node backend. Set `VITE_USE_MOCK=true` to use the included fictional dashboard adapter; set it to `false` to use the authenticated backend endpoint. No additional frontend dependencies are needed.
+
+## Calendar API mode
+
+The Calendar loads the currently visible local date range from `GET /api/appointments/calendar` and refreshes when the date, view, search, provider, status, or appointment type changes. `GET /api/providers` supplies one shared provider list for the filter and booking form. Both endpoints require the existing JWT bearer token.
+
+When `VITE_USE_MOCK=true`, appointments use fictional browser-stored data and providers use a fictional mock list. When `VITE_USE_MOCK=false`, the Calendar uses only the backend API; if it cannot connect, it displays an API-unreachable error and does not read or write mock appointments. Backend validation and conflict messages are shown in the booking form and action notifications.
+
+## Patients and Providers
+
+The new patient workspace is at `/patients`, with add, profile, and edit routes at `/patients/new`, `/patients/:id`, and `/patients/:id/edit`. The former patient list is preserved at `/patients-legacy`; its original singular `/patient/add` and `/patient/details/:id` routes remain in use by the legacy components. The sidebar links to the new patient and provider pages. The static `/employee` page remains unchanged.
+
+The new patient and provider services use fictional adapters only when `VITE_USE_MOCK=true`. With mock mode disabled, API failures are shown as errors and never fall back to local records. Appointment booking and the calendar patient filter use the searchable patient selector; the booking form and provider filter share active providers from `GET /api/providers`.

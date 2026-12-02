@@ -21,7 +21,7 @@ export const StatusBadge = ({ status }) => (
   <span className={`dash-status dash-status-${String(status).toLowerCase().replace(/[^a-z]+/g, "-")}`}>{status}</span>
 );
 
-export const PatientLink = ({ id, children }) => <Link to={`/patient/details/${id}`}>{children}</Link>;
+export const PatientLink = ({ id, children }) => <Link to={`/patients/${id}`}>{children}</Link>;
 
 export const EmptyMessage = ({ children = "No records to show." }) => <p className="dash-empty">{children}</p>;
 
