@@ -1,0 +1,353 @@
+/* Calendar Module Styles - BKart Enterprise EHR */
+
+.calendar-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header & Controls Bar */
+.calendar-controls-bar {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.calendar-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calendar-date-display {
+  font-size: 18px;
+  font-weight: 700;
+  color: #202B3C;
+  min-width: 200px;
+}
+
+.calendar-view-switcher {
+  display: flex;
+  background: #F1F5F9;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.calendar-view-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.calendar-view-btn.active {
+  background: #FFFFFF;
+  color: #0061F2;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Month Grid */
+.calendar-month-grid {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.calendar-weekdays-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: center;
+}
+
+.calendar-weekday-col {
+  padding: 12px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-day-cell {
+  min-height: 120px;
+  border-right: 1px solid #F1F5F9;
+  border-bottom: 1px solid #F1F5F9;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #FFFFFF;
+  transition: background 0.15s;
+}
+
+.calendar-day-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.calendar-day-cell:hover {
+  background: #FBFDFF;
+}
+
+.calendar-day-cell.other-month {
+  background: #F8FAFC;
+  opacity: 0.6;
+}
+
+.calendar-day-cell.today {
+  background: #F0F6FF;
+}
+
+.calendar-day-cell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.calendar-day-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.calendar-day-cell.today .calendar-day-number {
+  background: #0061F2;
+  color: #FFFFFF;
+}
+
+.calendar-add-slot-btn {
+  opacity: 0;
+  border: none;
+  background: #EBF3FF;
+  color: #0061F2;
+  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.calendar-day-cell:hover .calendar-add-slot-btn {
+  opacity: 1;
+}
+
+/* Appointment Chip in Month Cell */
+.calendar-appt-chip {
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-left: 3px solid transparent;
+  transition: transform 0.1s;
+}
+
+.calendar-appt-chip:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.95);
+}
+
+.calendar-appt-chip.status-confirmed {
+  background: #E0F2FE;
+  color: #0369A1;
+  border-left-color: #0284C7;
+}
+
+.calendar-appt-chip.status-scheduled {
+  background: #EBF3FF;
+  color: #0061F2;
+  border-left-color: #0061F2;
+}
+
+.calendar-appt-chip.status-checked-in {
+  background: #F5F3FF;
+  color: #6D28D9;
+  border-left-color: #8B5CF6;
+}
+
+.calendar-appt-chip.status-in-progress {
+  background: #FEF3C7;
+  color: #B45309;
+  border-left-color: #F59E0B;
+}
+
+.calendar-appt-chip.status-completed {
+  background: #ECFDF5;
+  color: #047857;
+  border-left-color: #10B981;
+}
+
+.calendar-appt-chip.status-cancelled {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border-left-color: #EF4444;
+}
+
+.calendar-appt-chip.status-no-show {
+  background: #F1F5F9;
+  color: #475569;
+  border-left-color: #64748B;
+}
+
+/* Week View */
+.calendar-week-container {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.calendar-week-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+.calendar-week-header-cell {
+  padding: 12px;
+  border-bottom: 1px solid #E2E8F0;
+  border-right: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #334155;
+}
+
+.calendar-week-time-col {
+  width: 75px;
+  padding: 10px;
+  text-align: right;
+  font-size: 11px;
+  color: #94A3B8;
+  font-weight: 600;
+  border-right: 1px solid #E2E8F0;
+  border-bottom: 1px solid #F1F5F9;
+  background: #F8FAFC;
+  vertical-align: top;
+}
+
+.calendar-week-slot-cell {
+  border-right: 1px solid #F1F5F9;
+  border-bottom: 1px solid #F1F5F9;
+  padding: 4px;
+  height: 52px;
+  vertical-align: top;
+  position: relative;
+  transition: background 0.1s;
+}
+
+.calendar-week-slot-cell:hover {
+  background: #F8FAFD;
+}
+
+/* Day View */
+.calendar-day-view-container {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calendar-day-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calendar-day-time-block {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.calendar-day-time-label {
+  width: 80px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748B;
+  padding-top: 6px;
+}
+
+.calendar-day-appointments-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calendar-day-appt-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #0061F2;
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.calendar-day-appt-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Appointment Modal Details */
+.appt-modal-conflict-banner {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #B91C1C;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

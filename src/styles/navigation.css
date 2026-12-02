@@ -1,0 +1,499 @@
+/* TopNav & SideNav Styling - BKart Enterprise EHR Theme */
+
+.ehr-layout-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--ehr-bg, #F5F7FC);
+}
+
+/* Sidebar */
+.ehr-sidenav {
+  width: 250px;
+  background-color: #FFFFFF;
+  border-right: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 50;
+  transition: width 0.25s ease;
+}
+
+.ehr-brand {
+  height: 64px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.ehr-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0061F2 0%, #0045B0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 18px;
+  box-shadow: 0 2px 6px rgba(0, 97, 242, 0.35);
+}
+
+.ehr-brand-text h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #202B3C;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ehr-brand-text span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0061F2;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.ehr-nav-menu {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.ehr-nav-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 12px 12px 6px 12px;
+}
+
+.ehr-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #64748B;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.ehr-nav-item:hover {
+  background-color: #F8FAFD;
+  color: #0061F2;
+}
+
+.ehr-nav-item.active {
+  background-color: #EBF3FF;
+  color: #0061F2;
+  font-weight: 600;
+}
+
+.ehr-nav-item.active .ehr-nav-icon {
+  color: #0061F2;
+}
+
+.ehr-nav-icon {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  transition: color 0.15s;
+}
+
+.ehr-nav-footer {
+  padding: 16px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ehr-nav-clinic-badge {
+  background: #F1F5F9;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #475569;
+  width: 100%;
+}
+
+/* Main Area */
+.ehr-main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Top Navbar */
+.ehr-topnav {
+  height: 64px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 40;
+  flex-shrink: 0;
+}
+
+.ehr-breadcrumb-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.ehr-breadcrumb-current {
+  font-size: 17px;
+  font-weight: 700;
+  color: #202B3C;
+}
+
+.ehr-topnav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Notification Bell & Dropdown */
+.ehr-notification-wrapper {
+  position: relative;
+}
+
+.ehr-bell-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.ehr-bell-btn:hover {
+  background: #F8FAFD;
+  color: #0061F2;
+  border-color: #BCD7FF;
+}
+
+.ehr-notification-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background-color: #EF4444;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 2px solid #FFFFFF;
+  min-width: 16px;
+  text-align: center;
+}
+
+.ehr-notification-popover {
+  position: absolute;
+  top: 50px;
+  right: -20px;
+  width: 380px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.15);
+  z-index: 1000;
+  overflow: hidden;
+  animation: ehrDropdownFade 0.15s ease-out;
+}
+
+.ehr-notification-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+}
+
+.ehr-notification-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #202B3C;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ehr-mark-all-read {
+  background: none;
+  border: none;
+  color: #0061F2;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ehr-mark-all-read:hover {
+  text-decoration: underline;
+}
+
+.ehr-notif-categories {
+  display: flex;
+  border-bottom: 1px solid #F1F5F9;
+  background: #F8FAFC;
+  padding: 4px 8px;
+  gap: 4px;
+}
+
+.ehr-notif-cat-btn {
+  background: none;
+  border: none;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748B;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ehr-notif-cat-btn.active {
+  background: #FFFFFF;
+  color: #0061F2;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.ehr-notification-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.ehr-notification-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+
+.ehr-notification-item:hover {
+  background: #F8FAFD;
+}
+
+.ehr-notification-item.unread {
+  background: #F4F8FF;
+}
+
+.ehr-notification-item.unread:hover {
+  background: #EAF2FF;
+}
+
+.ehr-notif-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.ehr-notif-content {
+  flex: 1;
+}
+
+.ehr-notif-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #202B3C;
+  margin: 0 0 2px 0;
+}
+
+.ehr-notif-item-desc {
+  font-size: 12px;
+  color: #64748B;
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+}
+
+.ehr-notif-item-time {
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+.ehr-notif-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0061F2;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* User Profile Menu */
+.ehr-profile-wrapper {
+  position: relative;
+}
+
+.ehr-profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 30px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.ehr-profile-trigger:hover {
+  background: #F8FAFD;
+  border-color: #E2E8F0;
+}
+
+.ehr-profile-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #E2E8F0;
+}
+
+.ehr-profile-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.ehr-profile-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #202B3C;
+  line-height: 1.2;
+}
+
+.ehr-profile-role {
+  font-size: 11px;
+  color: #64748B;
+}
+
+.ehr-profile-popover {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 220px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(16, 24, 40, 0.12);
+  z-index: 1000;
+  padding: 8px;
+  animation: ehrDropdownFade 0.15s ease-out;
+}
+
+.ehr-profile-popover-info {
+  padding: 10px 12px;
+  border-bottom: 1px solid #F1F5F9;
+  margin-bottom: 6px;
+}
+
+.ehr-profile-popover-info strong {
+  display: block;
+  font-size: 14px;
+  color: #202B3C;
+}
+
+.ehr-profile-popover-info small {
+  font-size: 12px;
+  color: #0061F2;
+}
+
+.ehr-profile-popover-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+
+.ehr-profile-popover-item:hover {
+  background: #F1F5F9;
+  color: #202B3C;
+}
+
+.ehr-profile-popover-item.logout {
+  color: #EF4444;
+}
+
+.ehr-profile-popover-item.logout:hover {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+/* Scrollable Content Container */
+.ehr-content-viewport {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background-color: var(--ehr-bg, #F5F7FC);
+}
+
+@keyframes ehrDropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .ehr-sidenav {
+    width: 72px;
+  }
+  .ehr-brand-text,
+  .ehr-nav-section-title,
+  .ehr-nav-item span,
+  .ehr-nav-clinic-badge {
+    display: none;
+  }
+  .ehr-nav-item {
+    justify-content: center;
+    padding: 12px;
+  }
+}

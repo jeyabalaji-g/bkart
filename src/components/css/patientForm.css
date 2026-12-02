@@ -1,0 +1,240 @@
+/* ============================
+   Add Patient Page
+============================= */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0);
+}
+
+
+.add-patient-container {
+    background: #f4f8fc;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.form-card {
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0, 76, 153, 0.08);
+    border: 1px solid #e3edf7;
+}
+
+.form-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f4c81;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #eaf2fb;
+    padding-bottom: 15px;
+}
+
+/* ============================
+   Form Grid
+============================= */
+
+.patient-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* ============================
+   Form Group
+============================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.required {
+    color: red;
+    margin-left: 3px;
+}
+
+/* ============================
+   Inputs
+============================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cfd9e4;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+     background-color: #f8fbff; /* Change this */
+    color: #000;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+
+/* Focus */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.12);
+}
+
+/* ============================
+   Error
+============================= */
+
+.input-error {
+    border: 1px solid #ef4444 !important;
+}
+
+.error-text {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* ============================
+   Gender
+============================= */
+
+.gender-group {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.gender-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.gender-group input[type="radio"] {
+    accent-color: #1976d2;
+}
+
+/* ============================
+   Full Width
+============================= */
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* ============================
+   Buttons
+============================= */
+
+.button-group {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.save-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    background: #1565c0;
+    transform: translateY(-2px);
+}
+
+.reset-btn {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.cancel-btn {
+    background: #970202;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reset-btn:hover {
+    background: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+/* ============================
+   Placeholder
+============================= */
+
+::placeholder {
+    color: #94a3b8;
+}
+
+/* ============================
+   Responsive
+============================= */
+
+@media (max-width: 768px) {
+
+    .add-patient-container {
+        padding: 15px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .patient-form {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .save-btn,
+    .reset-btn {
+        width: 100%;
+    }
+
+    .gender-group {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}

@@ -1,0 +1,85 @@
+.appointment-title {
+    color: #0a1b99;
+    text-align: center;
+}
+.appointment-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+.appointment-table thead {
+    background: #2563eb;
+    color: #fff;
+}
+
+.appointment-table th {
+    padding: 15px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+}
+.appointment-table tr {
+    padding: 15px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.appointment-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #555;
+    font-size: 15px;
+}
+
+.appointment-table tbody tr:hover {
+    background: #f8fafc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.appointment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.search_input_appt
+{
+    margin-left: 20px;
+    width: 50%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f8f8f8;
+    font-size: 16px;
+    color: #333;
+}
+
+
+.activity-card
+{
+    display: grid;
+    width: 300px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    padding: 10px;
+    margin: 10px;
+    background-color: #fff;
+}
+.activity_title
+{
+    color: #0a1b99;
+    text-align: center;
+}
+.activity_head
+{
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
