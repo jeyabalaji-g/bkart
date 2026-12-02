@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { FaUserMd } from "react-icons/fa";
 import { providerService } from "../../services/providerService";
 import "../Patients/Patients.css";
 
@@ -54,10 +55,11 @@ export default function Providers() {
 
   return (
     <main className="ehr-container records-page">
-      <div className="records-head"><div><h1>Providers</h1><p>Manage clinicians available for appointment booking.</p></div><button className="records-btn" onClick={() => { setEditing(null); setForm({ ...blank }); setShowForm(true); }}>Add provider</button></div>
+      <div className="records-head"><div><h1 className="ehr-page-title"><FaUserMd aria-hidden="true" /> Providers</h1><p>Manage clinicians available for appointment booking.</p></div><button className="records-btn" onClick={() => { setEditing(null); setForm({ ...blank }); setShowForm(true); }}>Add provider</button></div>
       {error && <div className="records-error" role="alert">{error}</div>}
       <div className="records-toolbar"><label>Search<input aria-label="Search providers" value={filter.search} onChange={(e) => setFilter({ ...filter, search: e.target.value, page: 1 })} placeholder="Name, email, specialty" /></label><label>Status<select aria-label="Filter provider status" value={filter.status} onChange={(e) => setFilter({ ...filter, status: e.target.value, page: 1 })}><option>Active</option><option>Inactive</option><option>All</option></select></label></div>
       {showForm && <form className="records-form" onSubmit={submit}>
+        <div className="records-form-heading wide"><h2><FaUserMd aria-hidden="true" /> {editing ? "Edit provider" : "Add provider"}</h2><p>Enter the provider details used for appointment booking.</p></div>
         <label>Name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label><label>Email<input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label><label>Phone<input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label><label>Specialty<input value={form.specialty} onChange={(e) => setForm({ ...form, specialty: e.target.value })} /></label><label>Department<input value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} /></label>
         <label>Role<select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}><option>Doctor</option><option>Provider</option><option>Physician</option><option>Clinician</option></select></label><label>Status<select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}><option>Active</option><option>Inactive</option></select></label>{!editing && <label>Temporary password<input required minLength="8" type="password" autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>}
         <div className="wide records-actions"><button className="records-btn" disabled={busy}>{busy ? "Saving…" : editing ? "Save provider" : "Create provider account"}</button><button type="button" className="records-btn secondary" onClick={() => { setEditing(null); setForm({ ...blank }); setShowForm(false); }}>Cancel</button></div>

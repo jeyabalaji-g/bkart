@@ -467,7 +467,7 @@
 .ehr-content-viewport {
   flex: 1;
   overflow-y: auto;
-  padding: 24px;
+  padding: 14px;
   background-color: var(--ehr-bg, #F5F7FC);
 }
 

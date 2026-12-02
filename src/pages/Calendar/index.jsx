@@ -257,6 +257,7 @@ const Calendar = () => {
           <FaSearch />
           <input
             type="text"
+            aria-label="Search appointments"
             placeholder="Search by patient, doctor, reason..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -266,9 +267,9 @@ const Calendar = () => {
 
         {/* Filter Dropdowns */}
         <div className="ehr-filter-group">
-          <PatientSelector value={selectedPatient} onChange={setSelectedPatient} label="Filter by patient" />
+            <PatientSelector value={selectedPatient} onChange={setSelectedPatient} label="Patient" />
           {/* Provider */}
-          <select
+          <label className="calendar-filter-field"><span>Provider</span><select
             value={selectedProvider}
             onChange={(e) => setSelectedProvider(e.target.value)}
             className="ehr-select"
@@ -280,10 +281,10 @@ const Calendar = () => {
                 {pr.name}
               </option>
             ))}
-          </select>
+          </select></label>
 
           {/* Status */}
-          <select
+          <label className="calendar-filter-field"><span>Status</span><select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
             className="ehr-select"
@@ -293,10 +294,10 @@ const Calendar = () => {
                 {st === "All" ? "All Statuses" : st}
               </option>
             ))}
-          </select>
+          </select></label>
 
           {/* Type */}
-          <select
+          <label className="calendar-filter-field"><span>Type</span><select
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value)}
             className="ehr-select"
@@ -306,7 +307,7 @@ const Calendar = () => {
                 {tp === "All" ? "All Types" : tp}
               </option>
             ))}
-          </select>
+          </select></label>
         </div>
 
         {/* View Switcher */}

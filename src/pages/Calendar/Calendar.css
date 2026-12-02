@@ -5,6 +5,7 @@
   flex-direction: column;
   gap: 20px;
 }
+.ehr-container.calendar-page { padding: 0; }
 
 /* Header & Controls Bar */
 .calendar-controls-bar {
@@ -368,10 +369,22 @@
 }
 
 .calendar-controls-bar .ehr-search-box { flex: 1 1 240px; min-width: min(260px, 100%); }
-.calendar-controls-bar .ehr-filter-group { flex: 2 1 520px; gap: 10px; }
+.calendar-controls-bar .ehr-filter-group { flex: 2 1 520px; gap: 10px; align-items: flex-start; }
 .calendar-controls-bar .ehr-filter-group > .ehr-select { min-width: 140px; flex: 1 1 140px; }
 .calendar-controls-bar .patient-selector { flex: 1 1 210px; min-width: 190px; }
-.calendar-controls-bar .patient-selector > label { display: none; }
+.calendar-controls-bar .calendar-filter-field {
+  display: flex;
+  flex: 1 1 140px;
+  min-width: 120px;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ehr-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.calendar-controls-bar .calendar-filter-field .ehr-select { width: 100%; min-width: 0; }
+.calendar-controls-bar .patient-selector > label { font-size: 12px; }
+.calendar-controls-bar .patient-selector-state { min-height: 14px; font-size: 11px; }
 
 .calendar-page :is(input, select, textarea, button):focus-visible {
   outline: 3px solid var(--ehr-primary-border);
@@ -456,6 +469,7 @@
   .calendar-controls-bar .ehr-search-box,
   .calendar-controls-bar .ehr-filter-group,
   .calendar-controls-bar .patient-selector { flex-basis: 100%; min-width: 0; }
+  .calendar-controls-bar .calendar-filter-field { flex-basis: calc(50% - 8px); }
   .calendar-controls-bar .ehr-filter-group > .ehr-select { flex-basis: calc(50% - 8px); }
   .calendar-controls-bar .calendar-view-switcher { width: 100%; }
   .calendar-view-btn { flex: 1; padding-inline: 8px; }

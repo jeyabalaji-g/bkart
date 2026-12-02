@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FaUserInjured } from "react-icons/fa";
 import { patientRecordService } from "../../services/patientRecordService";
 import "./Patients.css";
 
@@ -42,7 +43,7 @@ export default function PatientsPage() {
   return (
     <main className="ehr-container records-page">
       <div className="records-head">
-        <div><h1>Patients</h1><p>Patient records · {result.total} patients</p></div>
+        <div><h1 className="ehr-page-title"><FaUserInjured aria-hidden="true" /> Patients</h1><p>Patient records · {result.total} patients</p></div>
         <Link className="records-btn" to="/patients/new">Add patient</Link>
       </div>
       <div className="records-toolbar">
