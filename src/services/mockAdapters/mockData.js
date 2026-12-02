@@ -1,4 +1,4 @@
-// All patient, provider, appointment, and billing records here are synthetic fictional placeholders for UI demos only.
+// All data in this file is entirely fictional and is for frontend UI demonstrations only.
 export const INITIAL_APPOINTMENTS = [
   {
     id: "APT-1001",

@@ -93,3 +93,8 @@ Add current screenshots here when available:
 ## Synthetic data
 
 All patient, provider, contact, billing, and activity examples included in the mock fixtures and API contract are fictional placeholders. Do not use them as real records.
+# BKart dashboard
+
+The protected `/dashboard` page provides practice KPIs, today's schedule, revenue and billing charts, appointment status, recent patients, upcoming appointments, alerts, and recent activity. Use the provider and date range filters to refine the view. Quick actions open the existing calendar, patient registration, and billing pages. `/dashboard-legacy` keeps the previous dashboard available for reference and is intentionally omitted from navigation.
+
+The page requests `GET /api/dashboard/summary` from the Node backend. Set `VITE_USE_MOCK=true` to use the included fictional dashboard adapter; set it to `false` to use the authenticated backend endpoint. No additional frontend dependencies are needed.

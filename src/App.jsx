@@ -11,6 +11,7 @@ import Patient from "./pages/Patient";
 import AddPatient from "./pages/AddPatient";
 import PatientDetail from "./pages/PatientDetail";
 import Dashboard from "./pages/Dashboard";
+import DashboardLegacy from "./pages/DashboardLegacy";
 import Calendar from "./pages/Calendar";
 import Billing from "./pages/Billing";
 import Reports from "./pages/Reports";
@@ -38,6 +39,7 @@ function App() {
             }
           >
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard-legacy" element={<DashboardLegacy />} />
             <Route path="/calendar" element={<Calendar />} />
             <Route path="/patient" element={<Patient />} />
             <Route path="/patient/add" element={<AddPatient />} />

@@ -1,3 +1,4 @@
+// All data in this file is entirely fictional and is for frontend UI demonstrations only.
 import {
 FcPortraitMode,
 FcCalendar,

@@ -1,4 +1,4 @@
-// Patient and provider names in this fixture are synthetic fictional placeholders.
+// All data in this file is entirely fictional and is for frontend UI demonstrations only.
 export const appointmentData = [
    {
       id: 1,

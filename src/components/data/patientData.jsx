@@ -1,4 +1,4 @@
-// All patient records in this fixture are synthetic placeholders for UI demos.
+// All data in this file is entirely fictional and is for frontend UI demonstrations only.
 export const PatientData = [{
     id:1,
     image:"https://i.pravatar.cc/150?img=12",
